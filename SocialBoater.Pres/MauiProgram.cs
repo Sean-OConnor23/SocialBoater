@@ -24,6 +24,8 @@ namespace SocialBoater.Pres
             // Registering Views and ViewModels for Login Page Components
             builder.Services.AddTransient<LoginPage>();
             builder.Services.AddTransient<ILoginPageVm, LoginPageVm>();
+            builder.Services.AddTransient<CreateAccountPage>();
+            builder.Services.AddTransient<ICreateAccountPageVm, CreateAccountPageVm>();
 
             //Reistering Views and ViewModels for Home Page Components
             builder.Services.AddTransient<HomePage>();

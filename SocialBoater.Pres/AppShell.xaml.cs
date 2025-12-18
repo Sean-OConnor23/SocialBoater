@@ -1,4 +1,5 @@
 ﻿using SocialBoater.Pres.Views.Home;
+using SocialBoater.Pres.Views.Login;
 
 namespace SocialBoater.Pres
 {
@@ -8,7 +9,8 @@ namespace SocialBoater.Pres
         {
             InitializeComponent();
 
-            Routing.RegisterRoute("HomePage", typeof(HomePage));
+            Routing.RegisterRoute(nameof(HomePage), typeof(HomePage));
+            Routing.RegisterRoute(nameof(CreateAccountPage), typeof(CreateAccountPage));
         }
     }
 }
