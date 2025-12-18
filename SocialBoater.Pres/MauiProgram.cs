@@ -1,4 +1,10 @@
 ﻿using Microsoft.Extensions.Logging;
+using SocialBoater.Pres.ViewModels.Login;
+using SocialBoater.Pres.ViewModels.Login.Interfaces;
+using SocialBoater.Pres.Views.Login;
+using SocialBoater.Pres.ViewModels.Home;
+using SocialBoater.Pres.ViewModels.Home.Interfaces;
+using SocialBoater.Pres.Views.Home;
 
 namespace SocialBoater.Pres
 {
@@ -15,8 +21,16 @@ namespace SocialBoater.Pres
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
+            // Registering Views and ViewModels for Login Page Components
+            builder.Services.AddTransient<LoginPage>();
+            builder.Services.AddTransient<ILoginPageVm, LoginPageVm>();
+
+            //Reistering Views and ViewModels for Home Page Components
+            builder.Services.AddTransient<HomePage>();
+            builder.Services.AddTransient<IHomePageVm, HomePageVm>();
+
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
             return builder.Build();

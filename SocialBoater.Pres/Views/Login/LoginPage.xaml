@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+             xmlns:login="clr-namespace:SocialBoater.Pres.ViewModels.Login" 
+             x:Class="SocialBoater.Pres.Views.Login.LoginPage"
+             x:DataType="login:LoginPageVm">
+    <ContentPage.BindingContext>
+        <login:LoginPageVm/>
+    </ContentPage.BindingContext>
+    <Grid>
+        
+        <!--Outlining the definitions for the row/columns of the grid-->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!--Adding in placeholder for image/logo-->
+        <Image Grid.Column="0" Grid.Row="0" Source="dotnet_bot.png"/>
+
+        <!--Adding in placeholder for username/password entry-->
+        <StackLayout Grid.Column="0" Grid.Row="1" Padding="20" Spacing="15">
+            <Entry Placeholder="Username" />
+            <Entry Placeholder="Password" IsPassword="True" />
+        </StackLayout>
+    
+        <!--Adding in placeholder for login button-->
+        <Button Grid.Column="0" Grid.Row="2" Text="Login" HorizontalOptions="Center" VerticalOptions="Center"
+                Command="{Binding LoginButtonClickedCommand}"/>
+        
+        <!--Adding In Create Account Button-->
+        <Label Grid.Column="0" Grid.Row="3" Text="Don't Have An Account? Click Here"
+               HorizontalOptions="Center" VerticalOptions="Center" TextColor="AliceBlue">
+            <Label.GestureRecognizers>
+                <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped"/>
+            </Label.GestureRecognizers>
+        </Label>
+        
+    </Grid>
+</ContentPage>
