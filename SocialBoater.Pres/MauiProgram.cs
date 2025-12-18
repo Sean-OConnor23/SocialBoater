@@ -21,15 +21,14 @@ namespace SocialBoater.Pres
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
-            // Registering Views and ViewModels for Login Page Components
-            builder.Services.AddTransient<LoginPage>();
+            // Registering ViewModels for Login Page Components
             builder.Services.AddTransient<ILoginPageVm, LoginPageVm>();
-            builder.Services.AddTransient<CreateAccountPage>();
             builder.Services.AddTransient<ICreateAccountPageVm, CreateAccountPageVm>();
 
-            //Reistering Views and ViewModels for Home Page Components
-            builder.Services.AddTransient<HomePage>();
+            //Reistering ViewModels for Home Page Components
             builder.Services.AddTransient<IHomePageVm, HomePageVm>();
+
+            //Need to register NavigationService Here Later
 
 #if DEBUG
             builder.Logging.AddDebug();
