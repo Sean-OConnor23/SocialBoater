@@ -9,8 +9,13 @@ namespace SocialBoater.Pres
         {
             InitializeComponent();
 
+            #region Route Registrations
+
             Routing.RegisterRoute(nameof(HomePage), typeof(HomePage));
             Routing.RegisterRoute(nameof(CreateAccountPage), typeof(CreateAccountPage));
+
+            #endregion
+
         }
     }
 }

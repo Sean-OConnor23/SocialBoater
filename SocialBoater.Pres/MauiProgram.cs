@@ -5,6 +5,10 @@ using SocialBoater.Pres.Views.Login;
 using SocialBoater.Pres.ViewModels.Home;
 using SocialBoater.Pres.ViewModels.Home.Interfaces;
 using SocialBoater.Pres.Views.Home;
+using SocialBoater.Pres.Common.Navigation.Interfaces;
+using SocialBoater.Pres.Common.Navigation;
+using SocialBoater.Frame.Authentication.Interfaces;
+using SocialBoater.Frame.Authentication;
 
 namespace SocialBoater.Pres
 {
@@ -21,6 +25,15 @@ namespace SocialBoater.Pres
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
+            #region Singleton
+
+            //Navigation Service
+            builder.Services.AddSingleton<INavigationService, NavigationService>();
+            builder.Services.AddSingleton<IAuthService, AuthService>();
+            #endregion
+
+            #region Transient
+
             // Registering ViewModels for Login Page Components
             builder.Services.AddTransient<ILoginPageVm, LoginPageVm>();
             builder.Services.AddTransient<ICreateAccountPageVm, CreateAccountPageVm>();
@@ -28,7 +41,7 @@ namespace SocialBoater.Pres
             //Reistering ViewModels for Home Page Components
             builder.Services.AddTransient<IHomePageVm, HomePageVm>();
 
-            //Need to register NavigationService Here Later
+            #endregion
 
 #if DEBUG
             builder.Logging.AddDebug();

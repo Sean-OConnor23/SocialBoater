@@ -7,6 +7,8 @@ public partial class CreateAccountPage : ContentPage
 	public CreateAccountPage(ICreateAccountPageVm viewModel)
 	{
 		InitializeComponent();
-		BindingContext = viewModel;
+
+        BindingContext = viewModel;
+        
     }
 }

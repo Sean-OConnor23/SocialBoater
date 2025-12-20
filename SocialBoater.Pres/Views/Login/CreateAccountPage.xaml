@@ -3,10 +3,30 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="SocialBoater.Pres.Views.Login.CreateAccountPage"
              Title="CreateAccountPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="CreateAccount"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="0" Text="UserName: "/>
+        <Entry Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Placeholder="Enter UserName" Text="{Binding UserName}"/>
+
+        <Label Grid.Row="1" Grid.Column="0" Text="Password: "/>
+        <Entry Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Placeholder="Enter Password" IsPassword="True" Text="{Binding Password}"/>
+
+        <Label Grid.Row="2" Grid.Column="0" Text="Confirm Password: "/>
+        <Entry Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Placeholder="Confirm Password" IsPassword="True" Text="{Binding ConfirmPassword}"/>
+
+        <Button Grid.Row="3" Grid.Column="1" Text="Create Account" 
+                Command="{Binding CreateAccountButtonClickedCommand}"/>
+    </Grid>
 </ContentPage>

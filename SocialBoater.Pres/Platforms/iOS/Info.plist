@@ -28,5 +28,11 @@
 	</array>
 	<key>XSAppIconAssets</key>
 	<string>Assets.xcassets/appicon.appiconset</string>
+	<key>CFBundleURLSchemes</key>
+	<array>
+		<string>msal3a694dc9-2611-4dc4-97c8-34e302f1fb31</string>
+	</array>
+	<key>CFBundleIdentifier</key>
+	<string></string>
 </dict>
 </plist>
