@@ -19,7 +19,7 @@
         </Grid.RowDefinitions>
 
         <!--Adding in placeholder for image/logo-->
-        <Image Grid.Column="0" Grid.Row="0" Source="logo.png"/>
+        <Image Grid.Column="0" Grid.Row="0" Source="dotnet_bot.png"/>
 
         <!--Adding in placeholder for username/password entry-->
         <StackLayout Grid.Column="0" Grid.Row="1" Padding="20" Spacing="15">

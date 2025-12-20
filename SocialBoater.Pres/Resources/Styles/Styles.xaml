@@ -103,6 +103,7 @@
 
     <Style x:Key="ShellStyle" TargetType="Shell" ApplyToDerivedTypes="True">
         <Setter Property="Shell.NavBarIsVisible" Value="False" />
+        <Setter Property="Shell.BackgroundColor" Value="{StaticResource NauticalBlue}"/>
         <Setter Property="TabBarBackgroundColor" Value="{StaticResource NauticalBlue}"/>
         <Setter Property="TabBarForegroundColor" Value="{StaticResource WindowBG}"/>
     </Style>

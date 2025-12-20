@@ -11,6 +11,8 @@ using SocialBoater.Frame.Authentication.Interfaces;
 using SocialBoater.Frame.Authentication;
 using SocialBoater.Pres.ViewModels.Settings.Interfaces;
 using SocialBoater.Pres.ViewModels.Settings;
+using SocialBoater.Frame.Map.Interfaces;
+using SocialBoater.Frame.Map;
 
 namespace SocialBoater.Pres
 {
@@ -21,6 +23,7 @@ namespace SocialBoater.Pres
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .UseMauiMaps()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -32,6 +35,7 @@ namespace SocialBoater.Pres
             //Navigation Service
             builder.Services.AddSingleton<INavigationService, NavigationService>();
             builder.Services.AddSingleton<IAuthService, AuthService>();
+            builder.Services.AddSingleton<IMapService, MapService>();
             #endregion
 
             #region Transient
