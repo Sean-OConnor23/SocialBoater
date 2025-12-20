@@ -33,12 +33,12 @@ namespace SocialBoater.Pres.ViewModels.Login
         private async Task LoginButtonClicked()
         {
            //await _navigation.NavigateToAsync(nameof(HomePage));
-           var authResult = await _authService.SignInAsync();
+           //var authResult = await _authService.SignInAsync();
 
-            if(authResult != null)
-            {
-                await _navigation.NavigateToAsync(nameof(HomePage));
-            }
+            //if(authResult != null)
+            //{
+                await _navigation.NavigateToAsync($"//{nameof(HomePage)}");
+            //}
         }   
 
         [RelayCommand]

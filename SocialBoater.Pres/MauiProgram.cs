@@ -9,6 +9,8 @@ using SocialBoater.Pres.Common.Navigation.Interfaces;
 using SocialBoater.Pres.Common.Navigation;
 using SocialBoater.Frame.Authentication.Interfaces;
 using SocialBoater.Frame.Authentication;
+using SocialBoater.Pres.ViewModels.Settings.Interfaces;
+using SocialBoater.Pres.ViewModels.Settings;
 
 namespace SocialBoater.Pres
 {
@@ -40,6 +42,9 @@ namespace SocialBoater.Pres
 
             //Reistering ViewModels for Home Page Components
             builder.Services.AddTransient<IHomePageVm, HomePageVm>();
+
+            //Reistering ViewModels for Settings Page Components
+            builder.Services.AddTransient<ISettingsPageVm, SettingsPageVm>();
 
             #endregion
 

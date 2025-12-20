@@ -4,10 +4,43 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:SocialBoater.Pres.Views.Login"
-    Title="SocialBoater.Pres">
-
+    xmlns:home="clr-namespace:SocialBoater.Pres.Views.Home"
+    xmlns:settings="clr-namespace:SocialBoater.Pres.Views.Settings"
+    Title="Social Boater" Style="{StaticResource ShellStyle}">
+    
     <ShellContent
+        Title="Login"
         ContentTemplate="{DataTemplate local:LoginPage}"
-        Route="LoginPage" />
+        Route="LoginPage"
+        FlyoutItemIsVisible="False"/>
+    
+
+    <!--<FlyoutItem FlyoutDisplayOptions="AsMultipleItems">
+        <Tab Title="Home" Icon="dotnet_bot.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate home:HomePage}"
+                Route="HomePage" />
+        </Tab>
+    </FlyoutItem>
+    <FlyoutItem FlyoutDisplayOptions="AsMultipleItems">
+        <Tab Title="Settings" Icon="dotnet_bot.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate settings:SettingsPage}"
+                Route="Settings" />
+        </Tab>
+    </FlyoutItem>-->
+
+    <TabBar>
+        <Tab Title="Map" Icon="map.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate home:HomePage}"
+                Route="HomePage" />
+        </Tab>
+        <Tab Title="Settings" Icon="gear.png">
+            <ShellContent
+                ContentTemplate="{DataTemplate settings:SettingsPage}"
+                Route="Settings" />
+        </Tab>
+    </TabBar>
 
 </Shell>

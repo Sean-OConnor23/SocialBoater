@@ -1,0 +1,14 @@
+<svg width="150" height="150" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+  <!-- Chat bubble -->
+  <circle cx="75" cy="70" r="45" fill="#1D4ED8"/>
+  <path d="M95 92 L105 115 L82 100 Z" fill="#1D4ED8"/>
+
+  <!-- Boat hull -->
+  <path d="M55 80 L95 80 L90 88 L60 88 Z" fill="#F97316"/>
+
+  <!-- Mast -->
+  <rect x="73.5" y="55" width="3" height="25" fill="white"/>
+
+  <!-- Sail -->
+  <path d="M76 55 L92 78 L76 78 Z" fill="white" opacity="0.95"/>
+</svg>

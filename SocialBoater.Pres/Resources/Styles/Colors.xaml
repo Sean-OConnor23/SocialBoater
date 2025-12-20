@@ -6,40 +6,32 @@
 
     <!-- Note: For Android please see also Platforms\Android\Resources\values\colors.xml -->
 
-    <Color x:Key="Primary">#512BD4</Color>
-    <Color x:Key="PrimaryDark">#ac99ea</Color>
-    <Color x:Key="PrimaryDarkText">#242424</Color>
-    <Color x:Key="Secondary">#DFD8F7</Color>
-    <Color x:Key="SecondaryDarkText">#9880e5</Color>
-    <Color x:Key="Tertiary">#2B0B98</Color>
+    <!-- Primary Nautical Palette -->
+    <Color x:Key="NauticalBlue">#003366</Color>
+    <!-- Deep Navy for text/icons -->
+    <Color x:Key="SkyBlueAccent">#007BFF</Color>
+    <!-- Vibrant Blue for interactive elements -->
+    <Color x:Key="WaterTurquoise">#17A2B8</Color>
+    <!-- Secondary accent for maps/data -->
 
-    <Color x:Key="White">White</Color>
-    <Color x:Key="Black">Black</Color>
-    <Color x:Key="Magenta">#D600AA</Color>
-    <Color x:Key="MidnightBlue">#190649</Color>
-    <Color x:Key="OffBlack">#1f1f1f</Color>
+    <!-- Backgrounds (Optimized for Sunlight Readability) -->
+    <Color x:Key="WindowBG">#FFFFFF</Color>
+    <!-- Pure white for maximum visibility -->
+    <Color x:Key="SurfaceBG">#F0F0F0</Color>
+    <!-- Light gray for cards/sections -->
 
-    <Color x:Key="Gray100">#E1E1E1</Color>
-    <Color x:Key="Gray200">#C8C8C8</Color>
-    <Color x:Key="Gray300">#ACACAC</Color>
-    <Color x:Key="Gray400">#919191</Color>
-    <Color x:Key="Gray500">#6E6E6E</Color>
-    <Color x:Key="Gray600">#404040</Color>
-    <Color x:Key="Gray900">#212121</Color>
-    <Color x:Key="Gray950">#141414</Color>
+    <!-- Text -->
+    <Color x:Key="MainText">#000000</Color>
+    <!-- Black text for max contrast -->
+    <Color x:Key="SubText">#495057</Color>
+    <!-- Dark gray for secondary info -->
 
-    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
-    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
-    <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}"/>
-    <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource White}"/>
-    <SolidColorBrush x:Key="BlackBrush" Color="{StaticResource Black}"/>
-
-    <SolidColorBrush x:Key="Gray100Brush" Color="{StaticResource Gray100}"/>
-    <SolidColorBrush x:Key="Gray200Brush" Color="{StaticResource Gray200}"/>
-    <SolidColorBrush x:Key="Gray300Brush" Color="{StaticResource Gray300}"/>
-    <SolidColorBrush x:Key="Gray400Brush" Color="{StaticResource Gray400}"/>
-    <SolidColorBrush x:Key="Gray500Brush" Color="{StaticResource Gray500}"/>
-    <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
-    <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
-    <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+    <!-- Safety/Status Colors (High Visibility) -->
+    <Color x:Key="SuccessGreen">#28A745</Color>
+    <!-- Go/Safe/Online (e.g., GPS lock) -->
+    <Color x:Key="WarningOrange">#FFA000</Color>
+    <!-- Caution/Alert -->
+    <Color x:Key="DangerRed">#DC3545</Color>
+    <!-- Stop/Emergency -->
+    
 </ResourceDictionary>
