@@ -2,9 +2,9 @@
 using SocialBoater.Pres.ViewModels.Login;
 using SocialBoater.Pres.ViewModels.Login.Interfaces;
 using SocialBoater.Pres.Views.Login;
-using SocialBoater.Pres.ViewModels.Home;
-using SocialBoater.Pres.ViewModels.Home.Interfaces;
-using SocialBoater.Pres.Views.Home;
+using SocialBoater.Pres.ViewModels.Map;
+using SocialBoater.Pres.ViewModels.Map.Interfaces;
+using SocialBoater.Pres.Views.Map;
 using SocialBoater.Pres.Common.Navigation.Interfaces;
 using SocialBoater.Pres.Common.Navigation;
 using SocialBoater.Frame.Authentication.Interfaces;
@@ -23,7 +23,9 @@ namespace SocialBoater.Pres
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+#if ANDROID || IOS
                 .UseMauiMaps()
+#endif
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -45,7 +47,7 @@ namespace SocialBoater.Pres
             builder.Services.AddTransient<ICreateAccountPageVm, CreateAccountPageVm>();
 
             //Reistering ViewModels for Home Page Components
-            builder.Services.AddTransient<IHomePageVm, HomePageVm>();
+            builder.Services.AddTransient<IMapPageVm, MapPageVm>();
 
             //Reistering ViewModels for Settings Page Components
             builder.Services.AddTransient<ISettingsPageVm, SettingsPageVm>();

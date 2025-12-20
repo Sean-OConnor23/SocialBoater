@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using SocialBoater.Frame.Authentication.Interfaces;
 using SocialBoater.Pres.Common.Navigation.Interfaces;
 using SocialBoater.Pres.ViewModels.Login.Interfaces;
-using SocialBoater.Pres.Views.Home;
+using SocialBoater.Pres.Views.Map;
 using SocialBoater.Pres.Views.Login;
 
 namespace SocialBoater.Pres.ViewModels.Login
@@ -37,7 +37,7 @@ namespace SocialBoater.Pres.ViewModels.Login
 
             //if(authResult != null)
             //{
-                await _navigation.NavigateToAsync($"//{nameof(HomePage)}");
+                await _navigation.NavigateToAsync($"//{nameof(MapPage)}");
             //}
         }   
 

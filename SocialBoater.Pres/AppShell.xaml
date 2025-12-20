@@ -4,7 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:SocialBoater.Pres.Views.Login"
-    xmlns:home="clr-namespace:SocialBoater.Pres.Views.Home"
+    xmlns:map="clr-namespace:SocialBoater.Pres.Views.Map"
     xmlns:settings="clr-namespace:SocialBoater.Pres.Views.Settings"
     Title="Social Boater" Style="{StaticResource ShellStyle}">
     
@@ -33,8 +33,8 @@
     <TabBar>
         <Tab Title="Map" Icon="map.png">
             <ShellContent
-                ContentTemplate="{DataTemplate home:HomePage}"
-                Route="HomePage" />
+                ContentTemplate="{DataTemplate map:MapPage}"
+                Route="MapPage" />
         </Tab>
         <Tab Title="Settings" Icon="gear.png">
             <ShellContent
