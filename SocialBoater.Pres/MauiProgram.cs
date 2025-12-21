@@ -15,6 +15,8 @@ using SocialBoater.Frame.Map.Interfaces;
 using SocialBoater.Frame.Map;
 using SocialBoater.Pres.ViewModels.Home.Interfaces;
 using SocialBoater.Pres.ViewModels.Home;
+using SocialBoater.Application.Secrets;
+using SocialBoater.Application.Secrets.Interfaces;
 
 namespace SocialBoater.Pres
 {
@@ -40,6 +42,7 @@ namespace SocialBoater.Pres
             builder.Services.AddSingleton<INavigationService, NavigationService>();
             builder.Services.AddSingleton<IAuthService, AuthService>();
             builder.Services.AddSingleton<IMapService, MapService>();
+            builder.Services.AddSingleton<ISecretService, SecretService>();
             #endregion
 
             #region Transient

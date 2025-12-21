@@ -93,6 +93,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <ProjectReference Include="..\SocialBoater.Application\SocialBoater.Application.csproj" />
 	  <ProjectReference Include="..\SocialBoater.Frame\SocialBoater.Frame.csproj" />
 	</ItemGroup>
 

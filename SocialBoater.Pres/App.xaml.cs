@@ -1,6 +1,6 @@
 ﻿namespace SocialBoater.Pres
 {
-    public partial class App : Application
+    public partial class App : IApplication
     {
         public App()
         {

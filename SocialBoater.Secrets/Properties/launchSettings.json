@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "SocialBoater.Secrets": {
+      "commandName": "Project",
+      "commandLineArgs": "--port 7076",
+      "launchBrowser": false
+    }
+  }
+}

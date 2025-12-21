@@ -5,6 +5,7 @@ using SocialBoater.Pres.Common.Navigation.Interfaces;
 using SocialBoater.Pres.ViewModels.Login.Interfaces;
 using SocialBoater.Pres.Views.Map;
 using SocialBoater.Pres.Views.Login;
+using SocialBoater.Application.Secrets.Interfaces;
 
 namespace SocialBoater.Pres.ViewModels.Login
 {
@@ -14,15 +15,17 @@ namespace SocialBoater.Pres.ViewModels.Login
 
         private readonly INavigationService _navigation;
         private readonly IAuthService _authService;
+        private readonly ISecretService _secretService;
 
         #endregion
 
         #region Contructors
 
-        public LoginPageVm(INavigationService navigation, IAuthService authService)
+        public LoginPageVm(INavigationService navigation, IAuthService authService, ISecretService service)
         {
             _navigation = navigation;
             _authService = authService;
+            _secretService = service;
         }
 
         #endregion
@@ -32,12 +35,13 @@ namespace SocialBoater.Pres.ViewModels.Login
         [RelayCommand]
         private async Task LoginButtonClicked()
         {
-           //await _navigation.NavigateToAsync(nameof(HomePage));
-           //var authResult = await _authService.SignInAsync();
+            //await _navigation.NavigateToAsync(nameof(HomePage));
+            //var authResult = await _authService.SignInAsync();
 
             //if(authResult != null)
             //{
-                await _navigation.NavigateToAsync($"//{nameof(MapPage)}");
+            //var test = await _secretService.GetSecretFromAzureAsync(Shared.Secrets.SecretConstants.Keys.AndroidGoogleMapsKey, Shared.Secrets.SecretConstants.AndroidGoogleMapsFuncAppIdentifier);
+            await _navigation.NavigateToAsync($"//{nameof(MapPage)}");
             //}
         }   
 
