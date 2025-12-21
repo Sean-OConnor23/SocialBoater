@@ -6,6 +6,7 @@
     xmlns:local="clr-namespace:SocialBoater.Pres.Views.Login"
     xmlns:map="clr-namespace:SocialBoater.Pres.Views.Map"
     xmlns:settings="clr-namespace:SocialBoater.Pres.Views.Settings"
+    xmlns:home="clr-namespace:SocialBoater.Pres.Views.Home"
     Title="Social Boater" Style="{StaticResource ShellStyle}">
     
     <ShellContent
@@ -31,6 +32,11 @@
     </FlyoutItem>-->
 
     <TabBar>
+        <Tab Title="Home" Icon="house_door.png">
+            <ShellContent
+        ContentTemplate="{DataTemplate home:HomePage}"
+        Route="Home" />
+        </Tab>
         <Tab Title="Map" Icon="map.png">
             <ShellContent
                 ContentTemplate="{DataTemplate map:MapPage}"

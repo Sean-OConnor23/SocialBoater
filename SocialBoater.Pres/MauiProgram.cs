@@ -13,6 +13,8 @@ using SocialBoater.Pres.ViewModels.Settings.Interfaces;
 using SocialBoater.Pres.ViewModels.Settings;
 using SocialBoater.Frame.Map.Interfaces;
 using SocialBoater.Frame.Map;
+using SocialBoater.Pres.ViewModels.Home.Interfaces;
+using SocialBoater.Pres.ViewModels.Home;
 
 namespace SocialBoater.Pres
 {
@@ -46,11 +48,14 @@ namespace SocialBoater.Pres
             builder.Services.AddTransient<ILoginPageVm, LoginPageVm>();
             builder.Services.AddTransient<ICreateAccountPageVm, CreateAccountPageVm>();
 
-            //Reistering ViewModels for Home Page Components
+            //Reistering ViewModels for Map Page Components
             builder.Services.AddTransient<IMapPageVm, MapPageVm>();
 
             //Reistering ViewModels for Settings Page Components
             builder.Services.AddTransient<ISettingsPageVm, SettingsPageVm>();
+
+            //Reistering ViewModels for Home Page Components
+            builder.Services.AddTransient<IHomePageVm, HomePageVm>();
 
             #endregion
 

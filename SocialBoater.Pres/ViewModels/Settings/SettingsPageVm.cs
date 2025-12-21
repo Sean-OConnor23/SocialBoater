@@ -1,18 +1,25 @@
-﻿using SocialBoater.Pres.ViewModels.Settings.Interfaces;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using SocialBoater.Pres.ViewModels.Settings.Interfaces;
 
 namespace SocialBoater.Pres.ViewModels.Settings
 {
-    public class SettingsPageVm : ISettingsPageVm
+    public partial class SettingsPageVm : ObservableObject, ISettingsPageVm
     {
         //Edit Profile
-            //Profile Picture
-            //Birthday
-            //Email
-            //Password
+        //Profile Picture
+        //Birthday
+        //Email
+        //Password
 
 
         //Dark/Light Mode Toggle
 
-        //About/Privacy
+        //About/
+        //
+
+        public string Title { get; set; }
+        public string Icon { get; set; } // Path to icon
+        public bool IsEnabled { get; set; } // For Switch/CheckBox
+        public string Value { get; set; } // For Entry/Picker
     }
 }
