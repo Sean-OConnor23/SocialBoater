@@ -8,18 +8,20 @@ namespace SocialBoater.Frame.Authentication
 
         #region Fields
 
-        private readonly string _clientId = "3a694dc9-2611-4dc4-97c8-34e302f1fb31";
-        private readonly string _tenantId = "57470e77-9005-4e59-84e1-0448c411b063";
+        private readonly string _clientId = "7bbedf64-2664-4ba8-b9d8-93a0451a09e7";
+        private readonly string _tenantId = "7b26c54a-21d0-4636-9661-7df1996ecb6c";
+        //private readonly string _apiClientId = "1b66bd86-96ba-4fa9-b8d7-7f535e9ba42a";
         private readonly string _authority;
         private readonly IPublicClientApplication _pca;
 
         private readonly string[] _scopes = 
         {
-            "User.Read",        // Allows reading the signed-in user's full profile
-            "openid",           // Required for OIDC authentication
-            "profile",          // Access to name and preferred username
-            "email",            // Access to user's primary email
-            "offline_access"    // Allows for refresh tokens to keep user logged in
+            //"User.Read",        // Allows reading the signed-in user's full profile
+            //"openid",           // Required for OIDC authentication
+            //"profile",          // Access to name and preferred username
+            //"email",            // Access to user's primary email
+            //"offline_access"    // Allows for refresh tokens to keep user logged in
+            "api://1b66bd86-96ba-4fa9-b8d7-7f535e9ba42a/user_impersonation"
         };
 
         #endregion
@@ -32,7 +34,7 @@ namespace SocialBoater.Frame.Authentication
 
             var redirectUri = GetRedirectUri();
             //_authority = $"https://{_tenantId}.ciamlogin.com/";
-            _authority = $"https://login.microsoftonline.com/{_tenantId}/v2.0";
+            _authority = $"https://login.microsoftonline.com/{_tenantId}";
             _pca = PublicClientApplicationBuilder.Create(_clientId)
                 .WithAuthority(_authority)
                 .WithRedirectUri(redirectUri)
@@ -55,7 +57,7 @@ namespace SocialBoater.Frame.Authentication
         public async Task<AuthenticationResult> SignInAsync()
         {
             IEnumerable<IAccount> accounts = await _pca.GetAccountsAsync();
-
+           
             try
             {
                 // Attempt to sign in silently if a token exists in cache

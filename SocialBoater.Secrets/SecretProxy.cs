@@ -8,7 +8,7 @@ using SocialBoater.Shared.Secrets;
 public class SecretProxy
 {
     [Function("GetAndroidGoogleMapsKey")]
-    public async Task<HttpResponseData> RunAndroidGoogleMaps([HttpTrigger(AuthorizationLevel.Function, "get")] HttpRequestData req)
+    public async Task<HttpResponseData> RunAndroidGoogleMaps([HttpTrigger(AuthorizationLevel.Anonymous, "get")] HttpRequestData req)
     {
         // 1. Connect to Key Vault using Managed Identity
         var client = new SecretClient(new Uri(SecretConstants.SocialBoaterDevVaultIdentifier), new DefaultAzureCredential());
@@ -30,7 +30,7 @@ public class SecretProxy
     }
 
     [Function("GetIosGoogleMapsKey")]
-    public async Task<HttpResponseData> Run([HttpTrigger(AuthorizationLevel.Function, "get")] HttpRequestData req)
+    public async Task<HttpResponseData> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get")] HttpRequestData req)
     {
         // 1. Connect to Key Vault using Managed Identity
         var client = new SecretClient(new Uri(SecretConstants.SocialBoaterDevVaultIdentifier), new DefaultAzureCredential());
