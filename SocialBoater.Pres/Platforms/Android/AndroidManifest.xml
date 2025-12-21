@@ -4,7 +4,7 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.INTERNET" />
 	<application android:allowBackup="true" android:icon="@mipmap/appicon" android:supportsRtl="true">
-		<meta-data android:name="com.google.android.geo.API_KEY" android:value="AIzaSyBTA0It6F26Jb6zMp88pPNQgj8LwT-PqqA" />
+		<meta-data android:name="com.google.android.geo.API_KEY" android:value="${AndroidGoogleMapsKey}" />
 		<activity android:exported="true" android:name="com.microsoft.identity.client.BrowserTabActivity">
 			<intent-filter>
 				<action android:name="android.intent.action.VIEW" />

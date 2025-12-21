@@ -362,3 +362,7 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 /.idea
+
+#Secrets - local api key storage
+/Secret.props
+/SocialBoater.Pres/Secret.props
