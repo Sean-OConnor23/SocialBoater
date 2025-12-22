@@ -37,10 +37,11 @@ namespace SocialBoater.Pres.ViewModels.Login
         [RelayCommand]
         private async Task LoginButtonClicked(DomainHints hint)
         {
-            await _authService.SignInAsync(hint);
-
-            Microsoft.Maui.Controls.Application.Current.Windows[0].Page = new AppShell();
-
+            
+            if (await _authService.SignInAsync(hint))
+            {
+                Microsoft.Maui.Controls.Application.Current?.Windows[0].Page = new AppShell();
+            }
         }
 
         [RelayCommand]

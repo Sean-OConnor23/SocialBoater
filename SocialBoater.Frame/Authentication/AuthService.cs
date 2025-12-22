@@ -12,6 +12,7 @@ namespace SocialBoater.Frame.Authentication
 
         private readonly IPublicClientApplication _pca;
         private AuthenticationResult? _authResult;
+        private CancellationTokenSource cts;
 
         #endregion
 
@@ -43,22 +44,49 @@ namespace SocialBoater.Frame.Authentication
 
         #region Methods
 
-        public async Task SignInAsync(DomainHints hint = DomainHints.None)
+        public async Task<bool> SignInAsync(DomainHints hint = DomainHints.None)
         {
-           
-            var extraParams = new Dictionary<string, (string value, bool includeInCacheKey)>();
-            if (hint != DomainHints.None) extraParams.Add(DomainHint, (hint.ToString(), false));
+            try
+            {
+                cts = new CancellationTokenSource(TimeSpan.FromMinutes(0.2));
+                var extraParams = new Dictionary<string, (string value, bool includeInCacheKey)>();
+                if (hint != DomainHints.None) extraParams.Add(DomainHint, (hint.ToString(), false));
 
-            // If silent sign-in fails, prompt the user for credentials
-            _authResult = await _pca.AcquireTokenInteractive(Scopes)
-                //#if ANDROID || IOS
-                //                    .WithUseEmbeddedWebView(true)
-                //#endif
-                .WithPrompt(Prompt.NoPrompt)
-                .WithExtraQueryParameters(extraParams)
-                .ExecuteAsync();
+                // If silent sign-in fails, prompt the user for credentials
+                _authResult = await _pca.AcquireTokenInteractive(Scopes)
+                    //#if ANDROID || IOS
+                    //                    .WithUseEmbeddedWebView(true)
+                    //#endif
+                    .WithPrompt(Prompt.NoPrompt)
+                    .WithExtraQueryParameters(extraParams)
+                    .ExecuteAsync(cts.Token);
 
-            GetHttpClient(_authResult);
+                GetHttpClient(_authResult);
+                
+            }
+            catch(OperationCanceledException ex)
+            {
+                await Application.Current!.Windows[0].Page!.DisplayAlert("Timed Out", "Login took too long or was closed.", "OK");
+                cts.Cancel();
+                cts.Dispose();
+            }
+            catch (MsalClientException ex) when (ex.ErrorCode == "user_cancelled")
+            {
+                // User closed the browser/cancelled flow
+                // Log this as a normal cancellation, not an error
+                Console.WriteLine("Authentication cancelled by user.");
+                
+            }
+            catch (Exception ex)
+            {
+                // Handle other errors (network, configuration, etc.)
+                // Log the full exception for debugging
+                Console.WriteLine($"Authentication Error: {ex.Message}");
+                
+            }
+            
+            return _authResult != null;
+            
         }
 
         public async Task<bool> AttemptSilentSignIn()
