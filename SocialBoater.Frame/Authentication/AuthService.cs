@@ -48,7 +48,7 @@ namespace SocialBoater.Frame.Authentication
         {
             try
             {
-                cts = new CancellationTokenSource(TimeSpan.FromMinutes(0.2));
+                cts = new CancellationTokenSource(TimeSpan.FromMinutes(2));
                 var extraParams = new Dictionary<string, (string value, bool includeInCacheKey)>();
                 if (hint != DomainHints.None) extraParams.Add(DomainHint, (hint.ToString(), false));
 
