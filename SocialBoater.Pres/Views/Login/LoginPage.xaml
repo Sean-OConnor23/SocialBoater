@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"  
              x:Class="SocialBoater.Pres.Views.Login.LoginPage"
+             xmlns:domainEnums="clr-namespace:SocialBoater.Frame.Authentication;assembly=SocialBoater.Frame"
              Shell.FlyoutBehavior="Disabled"
              Style="{StaticResource ContentPageDefault}">
     <Grid>
@@ -29,9 +30,19 @@
     
         <!--Adding in placeholder for login button-->
         <StackLayout Grid.Column="0" Grid.Row="2">
-            <Button Text="Microsoft Login" Command="{Binding Microsoft_LoginButtonClickedCommand}" Style="{StaticResource NauticalButton}"/>
-            <Button Text="Google Login" Command="{Binding Google_LoginButtonClickedCommand}" Style="{StaticResource NauticalButton}"/>
-            <Button Text="Facebook Login" Command="{Binding Facebook_LoginButtonClickedCommand}" Style="{StaticResource NauticalButton}"/>
+
+            <Button Text="Microsoft Login" Command="{Binding LoginButtonClickedCommand}" CommandParameter="{x:Static domainEnums:DomainHints.None}"
+                    Style="{StaticResource NauticalButton}"/>
+            
+            <Button Text="Google Login" Command="{Binding LoginButtonClickedCommand}" CommandParameter="{x:Static domainEnums:DomainHints.Google}"
+                    Style="{StaticResource NauticalButton}"/>
+            
+            <Button Text="Facebook Login" Command="{Binding LoginButtonClickedCommand}" CommandParameter="{x:Static domainEnums:DomainHints.facebook}"
+                    Style="{StaticResource NauticalButton}"/>
+            
+            <Button Text="Apple Login" Command="{Binding LoginButtonClickedCommand}" CommandParameter="{x:Static domainEnums:DomainHints.apple}"
+                    Style="{StaticResource NauticalButton}"/>
+            
         </StackLayout>
 
         <!--Adding In Create Account Button-->

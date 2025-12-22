@@ -1,17 +1,13 @@
-﻿
-using Azure.Identity;
-using Azure.Security.KeyVault.Secrets;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Microsoft.Identity.Client;
 using SocialBoater.Application.Secrets.Interfaces;
 using SocialBoater.Frame.Authentication.Interfaces;
+using SocialBoater.Frame.Authentication;
 using SocialBoater.Pres.Common.Navigation.Interfaces;
 using SocialBoater.Pres.ViewModels.Login.Interfaces;
 using SocialBoater.Pres.Views.Login;
 using SocialBoater.Pres.Views.Map;
-using SocialBoater.Shared.Secrets;
-using System.Net.Http.Headers;
+using static SocialBoater.Frame.Authentication.AuthConstants;
 
 namespace SocialBoater.Pres.ViewModels.Login
 {
@@ -39,29 +35,13 @@ namespace SocialBoater.Pres.ViewModels.Login
         #region Commands 
 
         [RelayCommand]
-        private async Task Microsoft_LoginButtonClicked()
+        private async Task LoginButtonClicked(DomainHints hint)
         {
-            await _authService.Microsoft_SignInAsync();
+            await _authService.SignInAsync(hint);
 
             await _navigation.NavigateToAsync($"//{nameof(MapPage)}");
             //var test = await _secretService
             //    .GetSecretFromAzureAsync(SecretConstants.IosGoogleMapsFuncAppIdentifier);
-        }
-
-        [RelayCommand]
-        private async Task Google_LoginButtonClicked()
-        {
-            await _authService.Google_SignInAsync();
-
-            await _navigation.NavigateToAsync($"//{nameof(MapPage)}");
-        }
-
-        [RelayCommand]
-        private async Task Facebook_LoginButtonClicked()
-        {
-            await _authService.Facebook_SignInAsync();
-
-            await _navigation.NavigateToAsync($"//{nameof(MapPage)}");
         }
 
         [RelayCommand]

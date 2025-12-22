@@ -1,12 +1,12 @@
 ﻿using CommunityToolkit.Mvvm.Input;
+using SocialBoater.Frame.Authentication;
 
 namespace SocialBoater.Pres.ViewModels.Login.Interfaces
 {
     public interface ILoginPageVm
     {
-        public IAsyncRelayCommand Microsoft_LoginButtonClickedCommand { get; }
-        public IAsyncRelayCommand Google_LoginButtonClickedCommand { get; }
-        public IAsyncRelayCommand Facebook_LoginButtonClickedCommand { get; }
-        public IAsyncRelayCommand CreateAccountButtonClickedCommand { get; }
+        IAsyncRelayCommand<DomainHints> LoginButtonClickedCommand { get; }
+       
+        IAsyncRelayCommand CreateAccountButtonClickedCommand { get; }
     }
 }

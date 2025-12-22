@@ -13,5 +13,14 @@ namespace SocialBoater.Frame.Authentication
         public const string AndroidRedirectUri = "msauth://com.OConnor.SocialBoater/4Fj2kfi1JT2U5751II3Kj6JD7sQ%3D";
         public const string WindowsRedirectUri = "http://localhost";
 
+        public const string DomainHint = "domain_hint";
+
+    }
+    public enum DomainHints
+    {
+        Google,
+        facebook,
+        apple,
+        None
     }
 }

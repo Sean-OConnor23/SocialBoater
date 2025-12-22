@@ -1,6 +1,7 @@
 ﻿using Microsoft.Identity.Client;
 using SocialBoater.Frame.Authentication.Interfaces;
 using System.Net.Http.Headers;
+using static SocialBoater.Frame.Authentication.AuthConstants;
 
 namespace SocialBoater.Frame.Authentication
 {
@@ -20,8 +21,8 @@ namespace SocialBoater.Frame.Authentication
             ClientUser = new HttpClient();
 
             var redirectUri = GetRedirectUri();
-            _pca = PublicClientApplicationBuilder.Create(AuthConstants.ClientId)
-                .WithAuthority(AuthConstants.AuthorityUrl)
+            _pca = PublicClientApplicationBuilder.Create(ClientId)
+                .WithAuthority(AuthorityUrl)
                 .WithRedirectUri(redirectUri)
 #if IOS
                 .WithIosKeychainSecurityGroup("com.microsoft.adalcache")
@@ -41,55 +42,28 @@ namespace SocialBoater.Frame.Authentication
 
         #region Methods
 
-        public async Task Microsoft_SignInAsync()
+        public async Task SignInAsync(DomainHints hint = DomainHints.None)
         {
             IEnumerable<IAccount> accounts = await _pca.GetAccountsAsync();
             AuthenticationResult? authResult;
             try
             {
                 // Attempt to sign in silently if a token exists in cache
-                authResult =  await _pca.AcquireTokenSilent(AuthConstants.Scopes, accounts.FirstOrDefault())
+                authResult =  await _pca.AcquireTokenSilent(Scopes, accounts.FirstOrDefault())
                                  .ExecuteAsync();
             }
             catch (MsalUiRequiredException)
             {
+
+                var extraParams = new Dictionary<string, (string value, bool includeInCacheKey)>();
+                if (hint != DomainHints.None) extraParams.Add(DomainHint, (hint.ToString(), false));
+
                 // If silent sign-in fails, prompt the user for credentials
-                authResult = await _pca.AcquireTokenInteractive(AuthConstants.Scopes)
+                authResult = await _pca.AcquireTokenInteractive(Scopes)
+                    .WithPrompt(Prompt.NoPrompt)
+                    .WithExtraQueryParameters(extraParams)
                     .ExecuteAsync();
             }
-
-            GetHttpClient(authResult);
-            
-        }
-
-        public async Task Google_SignInAsync()
-        {
-            AuthenticationResult? authResult;
-
-            var extraParams = new Dictionary<string, (string value, bool includeInCacheKey)>
-            {
-                { "domain_hint", ("Google", false)}
-            };
-
-            authResult = await _pca.AcquireTokenInteractive(AuthConstants.Scopes)
-                .WithPrompt(Prompt.NoPrompt)
-                .WithExtraQueryParameters(extraParams).ExecuteAsync();
-
-            GetHttpClient(authResult);
-        }
-
-        public async Task Facebook_SignInAsync()
-        {
-            AuthenticationResult? authResult;
-
-            var extraParams = new Dictionary<string, (string value, bool includeInCacheKey)>
-            {
-                { "domain_hint", ("facebook", false)}
-            };
-
-            authResult = await _pca.AcquireTokenInteractive(AuthConstants.Scopes)
-                .WithPrompt(Prompt.NoPrompt)
-                .WithExtraQueryParameters(extraParams).ExecuteAsync();
 
             GetHttpClient(authResult);
         }
