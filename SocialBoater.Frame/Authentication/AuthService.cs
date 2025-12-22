@@ -11,6 +11,7 @@ namespace SocialBoater.Frame.Authentication
         #region Fields
 
         private readonly IPublicClientApplication _pca;
+        private AuthenticationResult? _authResult;
 
         #endregion
 
@@ -44,28 +45,41 @@ namespace SocialBoater.Frame.Authentication
 
         public async Task SignInAsync(DomainHints hint = DomainHints.None)
         {
+           
+            var extraParams = new Dictionary<string, (string value, bool includeInCacheKey)>();
+            if (hint != DomainHints.None) extraParams.Add(DomainHint, (hint.ToString(), false));
+
+            // If silent sign-in fails, prompt the user for credentials
+            _authResult = await _pca.AcquireTokenInteractive(Scopes)
+                //#if ANDROID || IOS
+                //                    .WithUseEmbeddedWebView(true)
+                //#endif
+                .WithPrompt(Prompt.NoPrompt)
+                .WithExtraQueryParameters(extraParams)
+                .ExecuteAsync();
+
+            GetHttpClient(_authResult);
+        }
+
+        public async Task<bool> AttemptSilentSignIn()
+        {
+            var success = true;
+
             IEnumerable<IAccount> accounts = await _pca.GetAccountsAsync();
-            AuthenticationResult? authResult;
+            
             try
             {
-                // Attempt to sign in silently if a token exists in cache
-                authResult =  await _pca.AcquireTokenSilent(Scopes, accounts.FirstOrDefault())
-                                 .ExecuteAsync();
+                _authResult = await _pca.AcquireTokenSilent(Scopes, accounts.FirstOrDefault())
+                                     .ExecuteAsync();
+
+                GetHttpClient(_authResult);
             }
             catch (MsalUiRequiredException)
             {
-
-                var extraParams = new Dictionary<string, (string value, bool includeInCacheKey)>();
-                if (hint != DomainHints.None) extraParams.Add(DomainHint, (hint.ToString(), false));
-
-                // If silent sign-in fails, prompt the user for credentials
-                authResult = await _pca.AcquireTokenInteractive(Scopes)
-                    .WithPrompt(Prompt.NoPrompt)
-                    .WithExtraQueryParameters(extraParams)
-                    .ExecuteAsync();
+                success = false;
             }
 
-            GetHttpClient(authResult);
+            return success;
         }
 
         public async Task SignOutAsync()

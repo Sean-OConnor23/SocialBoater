@@ -39,7 +39,7 @@ namespace SocialBoater.Pres.ViewModels.Login
         {
             await _authService.SignInAsync(hint);
 
-            await _navigation.NavigateToAsync($"//{nameof(MapPage)}");
+            Microsoft.Maui.Controls.Application.Current.Windows[0].Page = new AppShell();
 
         }
 

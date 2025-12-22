@@ -1,5 +1,6 @@
 ﻿using SocialBoater.Pres.Views.Map;
 using SocialBoater.Pres.Views.Login;
+using SocialBoater.Pres.Views.Home;
 
 namespace SocialBoater.Pres
 {
@@ -11,7 +12,9 @@ namespace SocialBoater.Pres
 
             #region Route Registrations
 
-            Routing.RegisterRoute(nameof(MapPage), typeof(MapPage));
+
+            //Routing.RegisterRoute(nameof(HomePage), typeof(HomePage));
+            Routing.RegisterRoute(nameof(LoginPage), typeof(LoginPage));
             Routing.RegisterRoute(nameof(CreateAccountPage), typeof(CreateAccountPage));
 
             #endregion

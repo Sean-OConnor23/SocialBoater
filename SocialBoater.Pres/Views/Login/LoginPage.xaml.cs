@@ -1,12 +1,13 @@
+using SocialBoater.Pres.Common.ServiceHelper;
 using SocialBoater.Pres.ViewModels.Login.Interfaces;
 
 namespace SocialBoater.Pres.Views.Login;
 
 public partial class LoginPage : ContentPage
 {
-	public LoginPage(ILoginPageVm viewModel)
+	public LoginPage()
 	{
 		InitializeComponent();
-        BindingContext = viewModel;
+        BindingContext = ServiceHelper.GetService<ILoginPageVm>();
     }
 }

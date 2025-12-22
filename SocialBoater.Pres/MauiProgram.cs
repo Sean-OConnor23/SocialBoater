@@ -1,22 +1,23 @@
 ﻿using Microsoft.Extensions.Logging;
-using SocialBoater.Pres.ViewModels.Login;
-using SocialBoater.Pres.ViewModels.Login.Interfaces;
-using SocialBoater.Pres.Views.Login;
-using SocialBoater.Pres.ViewModels.Map;
-using SocialBoater.Pres.ViewModels.Map.Interfaces;
-using SocialBoater.Pres.Views.Map;
-using SocialBoater.Pres.Common.Navigation.Interfaces;
-using SocialBoater.Pres.Common.Navigation;
-using SocialBoater.Frame.Authentication.Interfaces;
-using SocialBoater.Frame.Authentication;
-using SocialBoater.Pres.ViewModels.Settings.Interfaces;
-using SocialBoater.Pres.ViewModels.Settings;
-using SocialBoater.Frame.Map.Interfaces;
-using SocialBoater.Frame.Map;
-using SocialBoater.Pres.ViewModels.Home.Interfaces;
-using SocialBoater.Pres.ViewModels.Home;
 using SocialBoater.Application.Secrets;
 using SocialBoater.Application.Secrets.Interfaces;
+using SocialBoater.Frame.Authentication;
+using SocialBoater.Frame.Authentication.Interfaces;
+using SocialBoater.Frame.Map;
+using SocialBoater.Frame.Map.Interfaces;
+using SocialBoater.Pres.Common.Navigation;
+using SocialBoater.Pres.Common.Navigation.Interfaces;
+using SocialBoater.Pres.Common.ServiceHelper;
+using SocialBoater.Pres.ViewModels.Home;
+using SocialBoater.Pres.ViewModels.Home.Interfaces;
+using SocialBoater.Pres.ViewModels.Login;
+using SocialBoater.Pres.ViewModels.Login.Interfaces;
+using SocialBoater.Pres.ViewModels.Map;
+using SocialBoater.Pres.ViewModels.Map.Interfaces;
+using SocialBoater.Pres.ViewModels.Settings;
+using SocialBoater.Pres.ViewModels.Settings.Interfaces;
+using SocialBoater.Pres.Views.Login;
+using SocialBoater.Pres.Views.Map;
 
 namespace SocialBoater.Pres
 {
@@ -48,8 +49,9 @@ namespace SocialBoater.Pres
             #region Transient
 
             // Registering ViewModels for Login Page Components
-            builder.Services.AddTransient<ILoginPageVm, LoginPageVm>();
+            builder.Services.AddSingleton<ILoginPageVm, LoginPageVm>();
             builder.Services.AddTransient<ICreateAccountPageVm, CreateAccountPageVm>();
+            builder.Services.AddTransient<ILoadingPageVm, LoadingPageVm>();
 
             //Reistering ViewModels for Map Page Components
             builder.Services.AddTransient<IMapPageVm, MapPageVm>();
@@ -61,12 +63,15 @@ namespace SocialBoater.Pres
             builder.Services.AddTransient<IHomePageVm, HomePageVm>();
 
             #endregion
-
+            
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
+            var app = builder.Build();
 
-            return builder.Build();
+            ServiceHelper.Initialize(app.Services);
+
+            return app;
         }
     }
 }
