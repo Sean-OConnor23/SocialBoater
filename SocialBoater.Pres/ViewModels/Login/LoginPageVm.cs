@@ -40,8 +40,7 @@ namespace SocialBoater.Pres.ViewModels.Login
             await _authService.SignInAsync(hint);
 
             await _navigation.NavigateToAsync($"//{nameof(MapPage)}");
-            //var test = await _secretService
-            //    .GetSecretFromAzureAsync(SecretConstants.IosGoogleMapsFuncAppIdentifier);
+
         }
 
         [RelayCommand]

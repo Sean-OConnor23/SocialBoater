@@ -4,6 +4,8 @@ using SocialBoater.Shared.Secrets;
 
 namespace SocialBoater.Application.Secrets
 {
+    //Example Usage: test = await _secretService.GetSecretFromAzureAsync(SecretConstants.IosGoogleMapsFuncAppIdentifier);
+
     public class SecretService : ISecretService
     {
         #region Fields
