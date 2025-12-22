@@ -1,5 +1,6 @@
 ﻿using Microsoft.Identity.Client;
 using SocialBoater.Frame.Authentication.Interfaces;
+using System.Net.Http.Headers;
 
 namespace SocialBoater.Frame.Authentication
 {
@@ -8,21 +9,7 @@ namespace SocialBoater.Frame.Authentication
 
         #region Fields
 
-        private readonly string _clientId = "7bbedf64-2664-4ba8-b9d8-93a0451a09e7";
-        private readonly string _tenantId = "7b26c54a-21d0-4636-9661-7df1996ecb6c";
-        //private readonly string _apiClientId = "1b66bd86-96ba-4fa9-b8d7-7f535e9ba42a";
-        private readonly string _authority;
         private readonly IPublicClientApplication _pca;
-
-        private readonly string[] _scopes = 
-        {
-            //"User.Read",        // Allows reading the signed-in user's full profile
-            //"openid",           // Required for OIDC authentication
-            //"profile",          // Access to name and preferred username
-            //"email",            // Access to user's primary email
-            //"offline_access"    // Allows for refresh tokens to keep user logged in
-            "api://1b66bd86-96ba-4fa9-b8d7-7f535e9ba42a/user_impersonation"
-        };
 
         #endregion
 
@@ -33,10 +20,8 @@ namespace SocialBoater.Frame.Authentication
 
 
             var redirectUri = GetRedirectUri();
-            //_authority = $"https://{_tenantId}.ciamlogin.com/";
-            _authority = $"https://login.microsoftonline.com/{_tenantId}";
-            _pca = PublicClientApplicationBuilder.Create(_clientId)
-                .WithAuthority(_authority)
+            _pca = PublicClientApplicationBuilder.Create(AuthConstants.ClientId)
+                .WithAuthority(AuthConstants.AuthorityUrl)
                 .WithRedirectUri(redirectUri)
 #if IOS
                 .WithIosKeychainSecurityGroup("com.microsoft.adalcache")
@@ -50,26 +35,30 @@ namespace SocialBoater.Frame.Authentication
 
         #region Properties
 
+        public HttpClient ClientUser { get; set; }
+
         #endregion
 
         #region Methods
 
-        public async Task<AuthenticationResult> SignInAsync()
+        public async Task SignInAsync()
         {
             IEnumerable<IAccount> accounts = await _pca.GetAccountsAsync();
-           
+            var authResult = null as AuthenticationResult;
             try
             {
                 // Attempt to sign in silently if a token exists in cache
-                return await _pca.AcquireTokenSilent(_scopes, accounts.FirstOrDefault())
+                authResult =  await _pca.AcquireTokenSilent(AuthConstants.Scopes, accounts.FirstOrDefault())
                                  .ExecuteAsync();
             }
             catch (MsalUiRequiredException)
             {
                 // If silent sign-in fails, prompt the user for credentials
-                return await _pca.AcquireTokenInteractive(_scopes)
+                authResult = await _pca.AcquireTokenInteractive(AuthConstants.Scopes)
                     .ExecuteAsync();
             }
+
+            GetHttpClient(authResult);
         }
 
         public async Task SignOutAsync()
@@ -86,16 +75,23 @@ namespace SocialBoater.Frame.Authentication
         {
             var redirectUri = string.Empty;
 #if ANDROID
-            redirectUri = "msauth://com.OConnor.SocialBoater/4Fj2kfi1JT2U5751II3Kj6JD7sQ%3D";
+            redirectUri = AuthConstants.AndroidRedirectUri;
 #elif IOS
-            redirectUri = "msauth.com.OConnor.SocialBoater://auth";
+            redirectUri = AuthConstants.IosRedirectUri;
 #else
-            //redirectUri = "https://login.microsoftonline.com/common/oauth2/nativeclient";
-            redirectUri = "http://localhost";
+            redirectUri = AuthConstants.WindowsRedirectUri;
 #endif
             return redirectUri;
         }
 
-#endregion
+        private void GetHttpClient(AuthenticationResult authResult)
+        {
+            ClientUser = new HttpClient();
+            ClientUser.DefaultRequestHeaders.Authorization = 
+                new AuthenticationHeaderValue("Bearer", authResult.AccessToken);
+        }
+
+
+        #endregion
     }
 }

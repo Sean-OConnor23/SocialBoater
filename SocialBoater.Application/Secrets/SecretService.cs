@@ -1,22 +1,33 @@
-﻿using Microsoft.Maui.Storage;
-using SocialBoater.Application.Secrets.Interfaces;
+﻿using SocialBoater.Application.Secrets.Interfaces;
+using SocialBoater.Frame.Authentication.Interfaces;
 using SocialBoater.Shared.Secrets;
 
 namespace SocialBoater.Application.Secrets
 {
     public class SecretService : ISecretService
     {
-        // Reusing the same HttpClient instance is recommended for mobile apps
-        private static readonly HttpClient _httpClient = new HttpClient();
+        #region Fields
 
-        public async Task<string> GetSecretFromAzureAsync(SecretConstants.Keys key, string functionAppUrl)
+        private readonly IAuthService _authService;
+
+        #endregion
+
+        #region Constructors
+
+        public SecretService(IAuthService authService)
         {
-            // Replace with the URL you copied from the Azure Portal
-            string functionUrl = functionAppUrl;
+            _authService = authService;
+        }
 
+        #endregion
+
+        #region Methods
+
+        public async Task<string> GetSecretFromAzureAsync(string functionAppUrl)
+        {
             try
             {
-                var response = await _httpClient.GetAsync(functionUrl);
+                var response = await _authService.ClientUser.GetAsync(functionAppUrl);
 
                 if (response.IsSuccessStatusCode)
                 {
@@ -41,6 +52,8 @@ namespace SocialBoater.Application.Secrets
         {
             return await SecureStorage.Default.GetAsync(key.ToString()) ?? string.Empty;
         }
+
+        #endregion
 
     }
 

@@ -9,7 +9,8 @@ namespace SocialBoater.Frame.Authentication.Interfaces
 {
     public interface IAuthService
     {
-        Task<AuthenticationResult> SignInAsync();
+        public HttpClient ClientUser { get; set; }
+        Task SignInAsync();
         Task SignOutAsync();
     }
 }
