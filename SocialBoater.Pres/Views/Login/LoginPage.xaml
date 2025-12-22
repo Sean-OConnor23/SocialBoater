@@ -28,8 +28,12 @@
         </StackLayout>
     
         <!--Adding in placeholder for login button-->
-        <Button Grid.Column="0" Grid.Row="2" Text="Login" Command="{Binding LoginButtonClickedCommand}" Style="{StaticResource NauticalButton}"/>
-        
+        <StackLayout Grid.Column="0" Grid.Row="2">
+            <Button Text="Microsoft Login" Command="{Binding Microsoft_LoginButtonClickedCommand}" Style="{StaticResource NauticalButton}"/>
+            <Button Text="Google Login" Command="{Binding Google_LoginButtonClickedCommand}" Style="{StaticResource NauticalButton}"/>
+            <Button Text="Facebook Login" Command="{Binding Facebook_LoginButtonClickedCommand}" Style="{StaticResource NauticalButton}"/>
+        </StackLayout>
+
         <!--Adding In Create Account Button-->
         <Label Grid.Column="0" Grid.Row="3" Text="Don't Have An Account? Click Here" Style="{StaticResource InstructionLabel}">
             <Label.GestureRecognizers>

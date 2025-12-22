@@ -8,34 +8,18 @@
     xmlns:settings="clr-namespace:SocialBoater.Pres.Views.Settings"
     xmlns:home="clr-namespace:SocialBoater.Pres.Views.Home"
     Title="Social Boater" Style="{StaticResource ShellStyle}">
-    
+
     <ShellContent
         Title="Login"
         ContentTemplate="{DataTemplate local:LoginPage}"
         Route="LoginPage"
         FlyoutItemIsVisible="False"/>
-    
-
-    <!--<FlyoutItem FlyoutDisplayOptions="AsMultipleItems">
-        <Tab Title="Home" Icon="dotnet_bot.png">
-            <ShellContent
-                ContentTemplate="{DataTemplate home:HomePage}"
-                Route="HomePage" />
-        </Tab>
-    </FlyoutItem>
-    <FlyoutItem FlyoutDisplayOptions="AsMultipleItems">
-        <Tab Title="Settings" Icon="dotnet_bot.png">
-            <ShellContent
-                ContentTemplate="{DataTemplate settings:SettingsPage}"
-                Route="Settings" />
-        </Tab>
-    </FlyoutItem>-->
 
     <TabBar>
         <Tab Title="Home" Icon="house_door.png">
             <ShellContent
-        ContentTemplate="{DataTemplate home:HomePage}"
-        Route="Home" />
+                ContentTemplate="{DataTemplate home:HomePage}"
+                Route="Home" />
         </Tab>
         <Tab Title="Map" Icon="map.png">
             <ShellContent

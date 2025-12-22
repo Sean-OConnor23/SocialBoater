@@ -17,7 +17,7 @@ namespace SocialBoater.Frame.Authentication
 
         public AuthService()
         {
-
+            ClientUser = new HttpClient();
 
             var redirectUri = GetRedirectUri();
             _pca = PublicClientApplicationBuilder.Create(AuthConstants.ClientId)
@@ -41,10 +41,10 @@ namespace SocialBoater.Frame.Authentication
 
         #region Methods
 
-        public async Task SignInAsync()
+        public async Task Microsoft_SignInAsync()
         {
             IEnumerable<IAccount> accounts = await _pca.GetAccountsAsync();
-            var authResult = null as AuthenticationResult;
+            AuthenticationResult? authResult;
             try
             {
                 // Attempt to sign in silently if a token exists in cache
@@ -57,6 +57,39 @@ namespace SocialBoater.Frame.Authentication
                 authResult = await _pca.AcquireTokenInteractive(AuthConstants.Scopes)
                     .ExecuteAsync();
             }
+
+            GetHttpClient(authResult);
+            
+        }
+
+        public async Task Google_SignInAsync()
+        {
+            AuthenticationResult? authResult;
+
+            var extraParams = new Dictionary<string, (string value, bool includeInCacheKey)>
+            {
+                { "domain_hint", ("Google", false)}
+            };
+
+            authResult = await _pca.AcquireTokenInteractive(AuthConstants.Scopes)
+                .WithPrompt(Prompt.NoPrompt)
+                .WithExtraQueryParameters(extraParams).ExecuteAsync();
+
+            GetHttpClient(authResult);
+        }
+
+        public async Task Facebook_SignInAsync()
+        {
+            AuthenticationResult? authResult;
+
+            var extraParams = new Dictionary<string, (string value, bool includeInCacheKey)>
+            {
+                { "domain_hint", ("facebook", false)}
+            };
+
+            authResult = await _pca.AcquireTokenInteractive(AuthConstants.Scopes)
+                .WithPrompt(Prompt.NoPrompt)
+                .WithExtraQueryParameters(extraParams).ExecuteAsync();
 
             GetHttpClient(authResult);
         }
@@ -86,7 +119,6 @@ namespace SocialBoater.Frame.Authentication
 
         private void GetHttpClient(AuthenticationResult authResult)
         {
-            ClientUser = new HttpClient();
             ClientUser.DefaultRequestHeaders.Authorization = 
                 new AuthenticationHeaderValue("Bearer", authResult.AccessToken);
         }

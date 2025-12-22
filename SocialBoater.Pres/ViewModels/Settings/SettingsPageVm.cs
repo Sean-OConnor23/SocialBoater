@@ -15,7 +15,7 @@ namespace SocialBoater.Pres.ViewModels.Settings
         //Dark/Light Mode Toggle
 
         //About/
-        //
+        //Privacy Policy/ Data Deletion
 
         public string Title { get; set; }
         public string Icon { get; set; } // Path to icon

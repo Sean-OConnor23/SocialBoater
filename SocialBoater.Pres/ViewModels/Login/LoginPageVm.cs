@@ -39,12 +39,29 @@ namespace SocialBoater.Pres.ViewModels.Login
         #region Commands 
 
         [RelayCommand]
-        private async Task LoginButtonClicked()
+        private async Task Microsoft_LoginButtonClicked()
         {
-            await _authService.SignInAsync();
+            await _authService.Microsoft_SignInAsync();
 
+            await _navigation.NavigateToAsync($"//{nameof(MapPage)}");
             //var test = await _secretService
-            //    .GetSecretFromAzureAsync(SecretConstants.AndroidGoogleMapsFuncAppIdentifier);
+            //    .GetSecretFromAzureAsync(SecretConstants.IosGoogleMapsFuncAppIdentifier);
+        }
+
+        [RelayCommand]
+        private async Task Google_LoginButtonClicked()
+        {
+            await _authService.Google_SignInAsync();
+
+            await _navigation.NavigateToAsync($"//{nameof(MapPage)}");
+        }
+
+        [RelayCommand]
+        private async Task Facebook_LoginButtonClicked()
+        {
+            await _authService.Facebook_SignInAsync();
+
+            await _navigation.NavigateToAsync($"//{nameof(MapPage)}");
         }
 
         [RelayCommand]
