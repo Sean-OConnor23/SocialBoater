@@ -15,6 +15,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialBoater.Application", 
 EndProject
 Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "SocialBoater.Shared", "SocialBoater.Shared\SocialBoater.Shared.shproj", "{28CD9A1A-F96E-4BDE-B860-E0CBEACD8197}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialBoater.DB", "SocialBoater.DB\SocialBoater.DB.csproj", "{AB9D7092-2B06-4D0C-BF91-A2C04EC8BDB9}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -43,6 +45,10 @@ Global
 		{0C5F45E3-9C44-45A1-9526-F7893607C0B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0C5F45E3-9C44-45A1-9526-F7893607C0B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0C5F45E3-9C44-45A1-9526-F7893607C0B2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AB9D7092-2B06-4D0C-BF91-A2C04EC8BDB9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AB9D7092-2B06-4D0C-BF91-A2C04EC8BDB9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AB9D7092-2B06-4D0C-BF91-A2C04EC8BDB9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AB9D7092-2B06-4D0C-BF91-A2C04EC8BDB9}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -53,6 +59,7 @@ Global
 	GlobalSection(SharedMSBuildProjectFiles) = preSolution
 		SocialBoater.Shared\SocialBoater.Shared.projitems*{0c5f45e3-9c44-45a1-9526-f7893607c0b2}*SharedItemsImports = 5
 		SocialBoater.Shared\SocialBoater.Shared.projitems*{28cd9a1a-f96e-4bde-b860-e0cbeacd8197}*SharedItemsImports = 13
+		SocialBoater.Shared\SocialBoater.Shared.projitems*{ab9d7092-2b06-4d0c-bf91-a2c04ec8bdb9}*SharedItemsImports = 5
 		SocialBoater.Shared\SocialBoater.Shared.projitems*{dff4445d-bc6b-4cb7-a457-78480fc03fba}*SharedItemsImports = 5
 	EndGlobalSection
 EndGlobal
