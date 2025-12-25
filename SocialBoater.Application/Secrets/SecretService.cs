@@ -11,14 +11,16 @@ namespace SocialBoater.Application.Secrets
         #region Fields
 
         private readonly IAuthService _authService;
+        private readonly HttpClient _httpClient;
 
         #endregion
 
         #region Constructors
 
-        public SecretService(IAuthService authService)
+        public SecretService(IAuthService authService, HttpClient httpClient)
         {
             _authService = authService;
+            _httpClient = httpClient;
         }
 
         #endregion
@@ -29,7 +31,8 @@ namespace SocialBoater.Application.Secrets
         {
             try
             {
-                var response = await _authService.ClientUser.GetAsync(functionAppUrl);
+                //May have to figure out how to append base URL defined in MauiProgram.cs to specific function URL
+                var response = await _httpClient.GetAsync(functionAppUrl);
 
                 if (response.IsSuccessStatusCode)
                 {

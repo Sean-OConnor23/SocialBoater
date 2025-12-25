@@ -1,9 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SocialBoater.Shared.Models;
 
 namespace SocialBoater.DB.Controllers
 {
+    //Can apply the authorice tag to the whole controller or individual methods
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class UserProfilesController : ControllerBase

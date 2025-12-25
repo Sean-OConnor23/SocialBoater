@@ -20,8 +20,6 @@ namespace SocialBoater.Frame.Authentication
 
         public AuthService()
         {
-            ClientUser = new HttpClient();
-
             var redirectUri = GetRedirectUri();
             _pca = PublicClientApplicationBuilder.Create(ClientId)
                 .WithAuthority(AuthorityUrl)
@@ -37,8 +35,6 @@ namespace SocialBoater.Frame.Authentication
 #endregion
 
         #region Properties
-
-        public HttpClient ClientUser { get; set; }
 
         #endregion
 
@@ -61,8 +57,8 @@ namespace SocialBoater.Frame.Authentication
                     .WithExtraQueryParameters(extraParams)
                     .ExecuteAsync(cts.Token);
 
-                GetHttpClient(_authResult);
-                
+                await SecureStorage.Default.SetAsync("socialboater_token", _authResult.AccessToken);
+
             }
             catch(OperationCanceledException ex)
             {
@@ -100,7 +96,7 @@ namespace SocialBoater.Frame.Authentication
                 _authResult = await _pca.AcquireTokenSilent(Scopes, accounts.FirstOrDefault())
                                      .ExecuteAsync();
 
-                GetHttpClient(_authResult);
+                await SecureStorage.Default.SetAsync("socialboater_token", _authResult.AccessToken);
             }
             catch (MsalUiRequiredException)
             {
@@ -132,13 +128,6 @@ namespace SocialBoater.Frame.Authentication
 #endif
             return redirectUri;
         }
-
-        private void GetHttpClient(AuthenticationResult authResult)
-        {
-            ClientUser.DefaultRequestHeaders.Authorization = 
-                new AuthenticationHeaderValue("Bearer", authResult.AccessToken);
-        }
-
 
         #endregion
     }

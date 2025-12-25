@@ -1,7 +1,10 @@
 ﻿using Microsoft.Extensions.Logging;
+using SocialBoater.Application.Data;
+using SocialBoater.Application.Data.Interfaces;
 using SocialBoater.Application.Secrets;
 using SocialBoater.Application.Secrets.Interfaces;
 using SocialBoater.Frame.Authentication;
+using SocialBoater.Frame.Authentication.Handlers;
 using SocialBoater.Frame.Authentication.Interfaces;
 using SocialBoater.Frame.Map;
 using SocialBoater.Frame.Map.Interfaces;
@@ -36,6 +39,18 @@ namespace SocialBoater.Pres
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
+
+
+            builder.Services.AddHttpClient<IDataService, DataService>(client => {
+                client.BaseAddress = new Uri("socialboaterdb-g0f3gwgfgndcfccm.canadacentral-01.azurewebsites.net");
+            })
+            .AddHttpMessageHandler<AuthHeaderHandler>();
+
+            builder.Services.AddHttpClient<ISecretService, SecretService>(client => {
+                client.BaseAddress = new Uri("socialboaterfunction-cueqbef4hph7dqbg.eastus-01.azurewebsites.net");
+            })
+            .AddHttpMessageHandler<AuthHeaderHandler>();
+
 
             #region Singleton
 
