@@ -1,7 +1,8 @@
 ﻿using Microsoft.Identity.Client;
 using SocialBoater.Frame.Authentication.Interfaces;
-using System.Net.Http.Headers;
 using static SocialBoater.Frame.Authentication.AuthConstants;
+using SocialBoater.Frame.Data.Interfaces;
+using SocialBoater.Shared.Models;
 
 namespace SocialBoater.Frame.Authentication
 {
@@ -10,6 +11,7 @@ namespace SocialBoater.Frame.Authentication
 
         #region Fields
 
+        private readonly IDataService _dataService;
         private readonly IPublicClientApplication _pca;
         private AuthenticationResult? _authResult;
         private CancellationTokenSource cts;
@@ -18,8 +20,10 @@ namespace SocialBoater.Frame.Authentication
 
         #region Constructors
 
-        public AuthService()
-        {
+        public AuthService(IDataService dataService)
+        { 
+            _dataService = dataService;
+
             var redirectUri = GetRedirectUri();
             _pca = PublicClientApplicationBuilder.Create(ClientId)
                 .WithAuthority(AuthorityUrl)
@@ -56,6 +60,15 @@ namespace SocialBoater.Frame.Authentication
                     .WithPrompt(Prompt.NoPrompt)
                     .WithExtraQueryParameters(extraParams)
                     .ExecuteAsync(cts.Token);
+
+                if(_dataService.GetByIdAsync<UserProfile>("UserProfile", _authResult.UniqueId) != null)
+                {
+                    await _dataService.AddAsync<UserProfile>("UserProfile", new UserProfile()
+                    {
+                        OID = _authResult.UniqueId,
+                        Name = _authResult.Account.Username
+                    });
+                }
 
                 await SecureStorage.Default.SetAsync("socialboater_token", _authResult.AccessToken);
 

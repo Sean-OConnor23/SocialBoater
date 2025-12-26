@@ -15,8 +15,23 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 //Adding DbContext with SQL Server
+//builder.Services.AddDbContext<SocialBoaterDbContext>(options =>
+//    options.UseSqlServer(builder.Configuration.GetConnectionString("SocialBoater")));
+
 builder.Services.AddDbContext<SocialBoaterDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("SocialBoater")));
+{
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("SocialBoater"),
+        sqlServerOptionsAction: sqlOptions =>
+        {
+            sqlOptions.EnableRetryOnFailure(
+                maxRetryCount: 10,
+                maxRetryDelay: TimeSpan.FromSeconds(30),
+                errorNumbersToAdd: null
+            );
+        }
+    );
+});
 
 var app = builder.Build();
 

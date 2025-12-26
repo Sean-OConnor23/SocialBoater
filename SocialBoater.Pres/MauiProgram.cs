@@ -1,11 +1,11 @@
 ﻿using Microsoft.Extensions.Logging;
-using SocialBoater.Application.Data;
-using SocialBoater.Application.Data.Interfaces;
 using SocialBoater.Application.Secrets;
 using SocialBoater.Application.Secrets.Interfaces;
 using SocialBoater.Frame.Authentication;
 using SocialBoater.Frame.Authentication.Handlers;
 using SocialBoater.Frame.Authentication.Interfaces;
+using SocialBoater.Frame.Data;
+using SocialBoater.Frame.Data.Interfaces;
 using SocialBoater.Frame.Map;
 using SocialBoater.Frame.Map.Interfaces;
 using SocialBoater.Pres.Common.Navigation;
@@ -19,8 +19,6 @@ using SocialBoater.Pres.ViewModels.Map;
 using SocialBoater.Pres.ViewModels.Map.Interfaces;
 using SocialBoater.Pres.ViewModels.Settings;
 using SocialBoater.Pres.ViewModels.Settings.Interfaces;
-using SocialBoater.Pres.Views.Login;
-using SocialBoater.Pres.Views.Map;
 
 namespace SocialBoater.Pres
 {
@@ -41,13 +39,17 @@ namespace SocialBoater.Pres
                 });
 
 
+            builder.Services.AddTransient<AuthHeaderHandler>();
+
+            //Injecting HTTP Client for Data Service
             builder.Services.AddHttpClient<IDataService, DataService>(client => {
-                client.BaseAddress = new Uri("socialboaterdb-g0f3gwgfgndcfccm.canadacentral-01.azurewebsites.net");
+                client.BaseAddress = new Uri("https://socialboaterdb-g0f3gwgfgndcfccm.canadacentral-01.azurewebsites.net");
             })
             .AddHttpMessageHandler<AuthHeaderHandler>();
 
+            //Injecting HTTP Client for Secret Service
             builder.Services.AddHttpClient<ISecretService, SecretService>(client => {
-                client.BaseAddress = new Uri("socialboaterfunction-cueqbef4hph7dqbg.eastus-01.azurewebsites.net");
+                client.BaseAddress = new Uri("https://socialboaterfunction-cueqbef4hph7dqbg.eastus-01.azurewebsites.net");
             })
             .AddHttpMessageHandler<AuthHeaderHandler>();
 

@@ -1,7 +1,8 @@
-﻿using System.Net.Http.Json;
-using SocialBoater.Application.Data.Interfaces;
+﻿using SocialBoater.Frame.Data.Interfaces;
+using System.Diagnostics;
+using System.Net.Http.Json;
 
-namespace SocialBoater.Application.Data
+namespace SocialBoater.Frame.Data
 {
     public class DataService : IDataService
     {
@@ -37,5 +38,18 @@ namespace SocialBoater.Application.Data
             return response.IsSuccessStatusCode;
         }
 
+        public async Task<T?> GetByIdAsync<T>(string endpoint, string id)
+        {
+            try
+            {
+                // Resulting URL: your-api.azurewebsites.net
+                return await _httpClient.GetFromJsonAsync<T>($"{endpoint}/{id}");
+            }
+            catch (HttpRequestException ex)
+            {
+                Debug.WriteLine($"Error fetching item: {ex.Message}");
+                return default;
+            }
+        }
     }
 }
