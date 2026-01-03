@@ -81,11 +81,9 @@ namespace SocialBoater.Frame.Authentication
                 // Handle other errors (network, configuration, etc.)
                 // Log the full exception for debugging
                 Console.WriteLine($"Authentication Error: {ex.Message}");
-                
             }
             
             return _authResult != null;
-            
         }
 
         public async Task<bool> AttemptSilentSignIn()

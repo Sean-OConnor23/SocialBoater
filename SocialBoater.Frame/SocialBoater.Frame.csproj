@@ -24,6 +24,4 @@
 		<PackageReference Include="Microsoft.Maui.Controls.Maps" Version="9.0.120" />
 	</ItemGroup>
 
-	<Import Project="..\SocialBoater.Shared\SocialBoater.Shared.projitems" Label="Shared" />
-
 </Project>

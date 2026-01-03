@@ -22,7 +22,6 @@ namespace SocialBoater.Pres.ViewModels.Login
             if (isAuthenticated)
             {
                 Microsoft.Maui.Controls.Application.Current?.Windows[0].Page = new AppShell();
-                
             }
             else
             {

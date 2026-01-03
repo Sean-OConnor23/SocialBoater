@@ -8,19 +8,7 @@
     xmlns:settings="clr-namespace:SocialBoater.Pres.Views.Settings"
     xmlns:home="clr-namespace:SocialBoater.Pres.Views.Home"
     Title="Social Boater" Style="{StaticResource ShellStyle}">
-
-    <!--<ShellContent
-        Title="Login"
-        ContentTemplate="{DataTemplate local:LoginPage}"
-        Route="LoginPage"
-        FlyoutItemIsVisible="False"/>-->
     
-    <!--<ShellContent
-        Title="Loading Page"
-        ContentTemplate="{DataTemplate local:LoadingPage}"
-        Route="LoadingPage"
-        FlyoutItemIsVisible="False"/>-->
-
     <TabBar>
         <Tab Title="Home" Icon="house_door.png">
             <ShellContent

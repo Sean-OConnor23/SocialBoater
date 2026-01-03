@@ -7,7 +7,6 @@ using SocialBoater.Frame.Data.Interfaces;
 using SocialBoater.Pres.Common.Navigation.Interfaces;
 using SocialBoater.Pres.ViewModels.Login.Interfaces;
 using SocialBoater.Pres.Views.Login;
-using SocialBoater.Pres.Views.Map;
 using SocialBoater.Shared.Models;
 using static SocialBoater.Frame.Authentication.AuthConstants;
 
