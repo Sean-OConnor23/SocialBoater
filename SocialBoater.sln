@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.36511.14
+# Visual Studio Version 18
+VisualStudioVersion = 18.1.11312.151
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialBoater.Pres", "SocialBoater.Pres\SocialBoater.Pres.csproj", "{CFE3C0CF-0BD3-43F4-A647-A3D38A5AA963}"
 EndProject
@@ -15,7 +15,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialBoater.Application", 
 EndProject
 Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "SocialBoater.Shared", "SocialBoater.Shared\SocialBoater.Shared.shproj", "{28CD9A1A-F96E-4BDE-B860-E0CBEACD8197}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialBoater.DB", "SocialBoater.DB\SocialBoater.DB.csproj", "{AB9D7092-2B06-4D0C-BF91-A2C04EC8BDB9}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocialBoater.DB", "SocialBoater.DB\SocialBoater.DB.csproj", "{AF6C5F67-F0AB-449C-8635-3350E328574B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -45,10 +45,10 @@ Global
 		{0C5F45E3-9C44-45A1-9526-F7893607C0B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0C5F45E3-9C44-45A1-9526-F7893607C0B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0C5F45E3-9C44-45A1-9526-F7893607C0B2}.Release|Any CPU.Build.0 = Release|Any CPU
-		{AB9D7092-2B06-4D0C-BF91-A2C04EC8BDB9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{AB9D7092-2B06-4D0C-BF91-A2C04EC8BDB9}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{AB9D7092-2B06-4D0C-BF91-A2C04EC8BDB9}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{AB9D7092-2B06-4D0C-BF91-A2C04EC8BDB9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AF6C5F67-F0AB-449C-8635-3350E328574B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF6C5F67-F0AB-449C-8635-3350E328574B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF6C5F67-F0AB-449C-8635-3350E328574B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF6C5F67-F0AB-449C-8635-3350E328574B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -60,7 +60,8 @@ Global
 		SocialBoater.Shared\SocialBoater.Shared.projitems*{0c5f45e3-9c44-45a1-9526-f7893607c0b2}*SharedItemsImports = 5
 		SocialBoater.Shared\SocialBoater.Shared.projitems*{0f51e6c6-bcbf-4999-89db-d8d7eb6651b3}*SharedItemsImports = 5
 		SocialBoater.Shared\SocialBoater.Shared.projitems*{28cd9a1a-f96e-4bde-b860-e0cbeacd8197}*SharedItemsImports = 13
-		SocialBoater.Shared\SocialBoater.Shared.projitems*{ab9d7092-2b06-4d0c-bf91-a2c04ec8bdb9}*SharedItemsImports = 5
+		SocialBoater.Shared\SocialBoater.Shared.projitems*{af6c5f67-f0ab-449c-8635-3350e328574b}*SharedItemsImports = 5
+		SocialBoater.Shared\SocialBoater.Shared.projitems*{cfe3c0cf-0bd3-43f4-a647-a3d38a5aa963}*SharedItemsImports = 5
 		SocialBoater.Shared\SocialBoater.Shared.projitems*{dff4445d-bc6b-4cb7-a457-78480fc03fba}*SharedItemsImports = 5
 	EndGlobalSection
 EndGlobal

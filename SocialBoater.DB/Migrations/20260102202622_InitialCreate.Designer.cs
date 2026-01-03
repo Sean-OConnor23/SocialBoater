@@ -5,14 +5,15 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using SocialBoater.DB;
 
 #nullable disable
 
 namespace SocialBoater.DB.Migrations
 {
     [DbContext(typeof(SocialBoaterDbContext))]
-    [Migration("20251225184929_AddUserProfilesTable")]
-    partial class AddUserProfilesTable
+    [Migration("20260102202622_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,7 +25,7 @@ namespace SocialBoater.DB.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("SocialBoater.DB.Models.UserProfile", b =>
+            modelBuilder.Entity("SocialBoater.Shared.Models.UserProfile", b =>
                 {
                     b.Property<string>("OID")
                         .HasColumnType("nvarchar(450)");

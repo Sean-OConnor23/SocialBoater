@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using SocialBoater.DB;
 
 #nullable disable
 
@@ -21,7 +22,7 @@ namespace SocialBoater.DB.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("SocialBoater.DB.Models.UserProfile", b =>
+            modelBuilder.Entity("SocialBoater.Shared.Models.UserProfile", b =>
                 {
                     b.Property<string>("OID")
                         .HasColumnType("nvarchar(450)");

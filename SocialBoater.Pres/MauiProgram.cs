@@ -43,7 +43,7 @@ namespace SocialBoater.Pres
 
             //Injecting HTTP Client for Data Service
             builder.Services.AddHttpClient<IDataService, DataService>(client => {
-                client.BaseAddress = new Uri("https://socialboaterdb-g0f3gwgfgndcfccm.canadacentral-01.azurewebsites.net");
+                client.BaseAddress = new Uri("https://socialboaterdb20260102144627-cwhdeba5fnh8f5cv.canadacentral-01.azurewebsites.net");
             })
             .AddHttpMessageHandler<AuthHeaderHandler>();
 

@@ -1,5 +1,6 @@
 ﻿using SocialBoater.Frame.Data.Interfaces;
 using System.Diagnostics;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 
 namespace SocialBoater.Frame.Data
@@ -43,7 +44,9 @@ namespace SocialBoater.Frame.Data
             try
             {
                 // Resulting URL: your-api.azurewebsites.net
-                return await _httpClient.GetFromJsonAsync<T>($"{endpoint}/{id}");
+                var userProfile = await _httpClient.GetFromJsonAsync<T>($"{endpoint}/{id}");
+
+                return userProfile ?? default;
             }
             catch (HttpRequestException ex)
             {
@@ -51,5 +54,34 @@ namespace SocialBoater.Frame.Data
                 return default;
             }
         }
+
+        public async Task<T?> SyncAsync<T>(string accessToken)
+        {
+            try
+            {
+                // 1. Attach the JWT token to the Authorization header
+                var request = new HttpRequestMessage(HttpMethod.Post, "api/users/sync");
+                request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+
+                // 2. Send the request to your Web API
+                var response = await _httpClient.SendAsync(request);
+
+                // 3. Handle the response
+                if (response.IsSuccessStatusCode)
+                {
+                    // API returns the user object (either found or newly created)
+                    return await response.Content.ReadFromJsonAsync<T>();
+                }
+                return default(T);
+            }
+            catch (Exception ex)
+            {
+                // Log error (e.g., connectivity issues)
+                Debug.WriteLine($"Sync failed: {ex.Message}");
+                return default(T);
+            }
+        }
+
+
     }
 }

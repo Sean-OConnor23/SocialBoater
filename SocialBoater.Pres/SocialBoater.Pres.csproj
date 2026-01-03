@@ -1,5 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <Import Project="..\SocialBoater.Shared\SocialBoater.Shared.projitems" Label="Shared" />
+
   <Import Project="Secret.props" Condition="Exists('Secret.props')" />
 
   <PropertyGroup>

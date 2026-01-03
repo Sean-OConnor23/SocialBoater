@@ -7,5 +7,6 @@
         Task<bool> UpdateAsync<T>(string endpoint, int id, T item);
         Task<bool> DeleteAsync(string endpoint, int id);
         Task<T?> GetByIdAsync<T>(string endpoint, string id);
+        Task<T?> SyncAsync<T>(string accessToken);
     }
 }
